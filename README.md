@@ -2,8 +2,19 @@
 
 Nền tảng tạo thiệp mời online (cưới, sinh nhật, sự kiện, kỷ niệm) – *An online invitation builder (wedding, birthday, event, anniversary).*
 
-**Live demo:** https://thiep-moi-xin.vercel.app · **API docs:** https://thiep-moi-xin-api.onrender.com/docs
-Tài khoản thử: `demo@example.com` / `Demo@12345`. Lần mở đầu có thể chậm khoảng 1 phút do máy chủ miễn phí khởi động.
+## 🚀 Dùng thử ngay / Live demo
+
+**👉 https://thiep-moi-xin.vercel.app** (không cần cài đặt, bấm vào là xem được / no installation needed, just open the link)
+
+| | |
+|---|---|
+| Tài khoản người dùng / User | `demo@example.com` · `Demo@12345` |
+| Thiệp mẫu để xem / Sample card | https://thiep-moi-xin.vercel.app/c/minh-anh-va-linh-2026 |
+| Tài liệu API / API docs | https://thiep-moi-xin-api.onrender.com/docs |
+
+> ⏳ **Lưu ý:** dự án chạy trên gói miễn phí nên máy chủ tự "ngủ" khi lâu không có người dùng. **Lần mở đầu có thể phải chờ khoảng 1 phút** (danh sách mẫu thiệp có thể chưa hiện ngay), sau đó web chạy bình thường. Nếu trang chưa tải đủ, vui lòng chờ khoảng 1 phút rồi tải lại (F5).
+>
+> *Note: hosted on free tiers, so the server sleeps when idle. **The first visit may take about 1 minute** to wake up (the template list may be empty at first). If the page looks incomplete, wait a minute and refresh.*
 
 **Stack:** FastAPI · SQLAlchemy 2.0 · Alembic · Pydantic v2 · PostgreSQL · Next.js (App Router) · TypeScript · Tailwind · AWS S3 (boto3) · Firebase Auth (optional) · Docker Compose.
 
