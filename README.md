@@ -1,4 +1,4 @@
-# thiep_moi_xin_hanoi – Online Invitation Card Platform
+# thiep_moi_xin_hanoi – Online 
 
 Nền tảng tạo thiệp mời online (cưới, sinh nhật, sự kiện, kỷ niệm) – *An online invitation builder (wedding, birthday, event, anniversary).*
 
