@@ -4,6 +4,32 @@ Nền tảng tạo thiệp mời online (cưới, sinh nhật, sự kiện, kỷ
 
 **Stack:** FastAPI · SQLAlchemy 2.0 · Alembic · Pydantic v2 · PostgreSQL · Next.js (App Router) · TypeScript · Tailwind · AWS S3 (boto3) · Firebase Auth (optional) · Docker Compose.
 
+## Ảnh chụp màn hình / Screenshots
+
+**Trang chủ** (sáng/tối, VI/EN, responsive)
+
+![Trang chủ](docs/screenshots/01-trang-chu.jpg)
+
+**Bộ sưu tập 39 mẫu thiệp** (lọc theo danh mục, tìm kiếm)
+
+![Bộ sưu tập mẫu](docs/screenshots/02-bo-suu-tap-mau.jpg)
+
+**Trình tạo thiệp** với xem trước trực tiếp trên khung điện thoại / máy tính
+
+![Trình tạo thiệp](docs/screenshots/04-trinh-tao-thiep.jpg)
+
+**Thiệp của khách mời** (mở thiệp, album, lịch, chỉ đường, lịch trình, sổ lưu bút + RSVP)
+
+<p>
+  <img src="docs/screenshots/05a-thiep-mo-dau.jpg" width="30%" alt="Mở thiệp" />
+  <img src="docs/screenshots/05b-thiep-noi-dung.jpg" width="30%" alt="Nội dung thiệp" />
+  <img src="docs/screenshots/05c-thiep-chi-tiet.jpg" width="30%" alt="Album và thông tin tiệc" />
+</p>
+
+**Trang quản trị** (thống kê, mẫu thiệp, thiệp, lời chúc, duyệt thanh toán)
+
+![Quản trị mẫu thiệp](docs/screenshots/06b-quan-tri-mau-thiep.jpg)
+
 ## Tính năng / Features
 
 - Bộ sưu tập mẫu thiệp có lọc theo danh mục, tìm kiếm, trang chi tiết + demo. Giao diện VI/EN, dark/light.

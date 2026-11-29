@@ -251,11 +251,11 @@ export default function CardRenderer({ template, content: raw, palette, font, ch
             )}
           </section>
 
-          <section className="relative px-6 pb-8 pt-4 text-center">
+          <section className={`relative px-6 pb-8 text-center ${floral ? "pt-12" : "pt-4"}`}>
             {floral && (
               <>
-                <FloralCorner color={theme.primary} className="absolute -left-2 -top-6 h-28 w-28" />
-                <FloralCorner color={theme.primary} className="absolute -right-2 -top-6 h-28 w-28 -scale-x-100" />
+                <FloralCorner color={theme.primary} className="absolute -left-3 -top-4 h-20 w-20" />
+                <FloralCorner color={theme.primary} className="absolute -right-3 -top-4 h-20 w-20 -scale-x-100" />
               </>
             )}
             {layout === "traditional" && (
