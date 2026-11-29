@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Warm light theme (default) and a plum dark theme – never pure black. */
+:root {
+  color-scheme: light;
+  --page: 250 246 243;
+  --surface: 255 255 255;
+  --line: 236 226 230;
+  --ink: 42 31 36;
+  --muted: 124 111 117;
+}
+.dark {
+  color-scheme: dark;
+  --page: 30 21 27;
+  --surface: 42 31 38;
+  --line: 66 50 60;
+  --ink: 246 238 242;
+  --muted: 184 166 176;
+}
+
+body {
+  @apply bg-page font-sans text-ink antialiased;
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:-translate-y-0.5 hover:bg-brand-dark disabled:translate-y-0 disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:border-brand hover:text-brand;
+  }
+  .chip {
+    @apply rounded-full border border-line bg-surface px-4 py-1.5 text-sm transition hover:border-brand;
+  }
+  .chip-active {
+    @apply rounded-full border border-brand bg-brand px-4 py-1.5 text-sm text-white shadow shadow-brand/30;
+  }
+  .panel {
+    @apply rounded-2xl border border-line bg-surface shadow-sm;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-muted;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@keyframes open-card {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.animate-open-card { animation: open-card 0.9s ease-out both; }
+
+@keyframes intro-out {
+  to { opacity: 0; transform: scale(1.06); filter: blur(4px); }
+}
+.animate-intro-out { animation: intro-out 0.7s ease-in forwards; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float-y 4s ease-in-out infinite; }
+
+@keyframes fall {
+  from { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  to { transform: translateY(110vh) rotate(260deg); opacity: 0; }
+}
+.petal { position: absolute; top: 0; animation: fall linear infinite; pointer-events: none; }

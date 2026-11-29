@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.local
+*.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+node_modules/
+.next/
+.pytest_cache/
+*.tsbuildinfo
+.vscode/
+.DS_Store
