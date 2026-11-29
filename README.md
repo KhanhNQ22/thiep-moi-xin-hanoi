@@ -1,6 +1,9 @@
-# thiep_moi_xin_hanoi – Online 
+# thiep_moi_xin_hanoi – Online Invitation Card Platform
 
 Nền tảng tạo thiệp mời online (cưới, sinh nhật, sự kiện, kỷ niệm) – *An online invitation builder (wedding, birthday, event, anniversary).*
+
+**Live demo:** https://thiep-moi-xin.vercel.app · **API docs:** https://thiep-moi-xin-api.onrender.com/docs
+Tài khoản thử: `demo@example.com` / `Demo@12345`. Lần mở đầu có thể chậm khoảng 1 phút do máy chủ miễn phí khởi động.
 
 **Stack:** FastAPI · SQLAlchemy 2.0 · Alembic · Pydantic v2 · PostgreSQL · Next.js (App Router) · TypeScript · Tailwind · AWS S3 (boto3) · Firebase Auth (optional) · Docker Compose.
 

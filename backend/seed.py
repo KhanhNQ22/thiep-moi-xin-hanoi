@@ -9,7 +9,7 @@ from sqlalchemy import select
 from app import models
 from app.core.config import get_settings
 from app.core.database import Base, SessionLocal, engine
-from app.core.security import hash_password
+from app.core.security import hash_password, verify_password
 from app.models import Card, GuestbookEntry, Template, User
 
 IMG = "https://images.unsplash.com/"
@@ -145,12 +145,14 @@ TEMPLATES += [
 ]
 
 
-def get_or_create_user(db, email, password, name, role):
+def get_or_create_user(db, email, password, name, role, sync_password=False):
     u = db.scalar(select(User).where(User.email == email))
     if not u:
         u = User(email=email, password_hash=hash_password(password), full_name=name, role=role)
         db.add(u)
         db.flush()
+    elif sync_password and not verify_password(password, u.password_hash):
+        u.password_hash = hash_password(password)  # keep admin password in step with ADMIN_PASSWORD
     return u
 
 
@@ -159,7 +161,7 @@ def main() -> None:
     if s.database_url.startswith("sqlite"):
         Base.metadata.create_all(engine)
     db = SessionLocal()
-    admin = get_or_create_user(db, s.admin_email, s.admin_password, "Admin", "admin")
+    admin = get_or_create_user(db, s.admin_email, s.admin_password, "Admin", "admin", sync_password=True)
     demo = get_or_create_user(db, "demo@example.com", "Demo@12345", "Demo User", "user")
 
     tpls = {}
@@ -214,7 +216,8 @@ def main() -> None:
         for name, msg, rsvp in entries:
             db.add(GuestbookEntry(card_id=card.id, guest_name=name, message=msg, rsvp=rsvp))
     db.commit()
-    print(f"Seeded. Admin: {admin.email} / {s.admin_password}   Demo user: demo@example.com / Demo@12345")
+    # Passwords are never printed (hosted logs are readable). Defaults for local dev are in README / HUONG_DAN.md.
+    print(f"Seeded. Admin: {admin.email}   Demo user: demo@example.com")
 
 
 if __name__ == "__main__":
