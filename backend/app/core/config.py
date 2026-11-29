@@ -1,6 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,6 +14,8 @@ class Settings(BaseSettings):
     secret_key: str = "dev-only-secret-change-me-in-production-0123456789"
     access_token_minutes: int = 60 * 24 * 7
     cors_origins: str = "http://localhost:3000"
+    # Optional regex for extra allowed origins, e.g. Vercel preview URLs: https://.*\.vercel\.app
+    cors_origin_regex: str = ""
     site_url: str = "http://localhost:3000"
 
     # Admin bootstrap (used by seed.py)
@@ -36,6 +39,16 @@ class Settings(BaseSettings):
     bank_bin: str = "970436"
     bank_account_no: str = "0000000000"
     bank_account_name: str = "NGUYEN VAN A"
+
+    @field_validator("database_url")
+    @classmethod
+    def _normalize_db_url(cls, v: str) -> str:
+        # Hosted Postgres (Neon, Render, Heroku...) gives "postgres://" or "postgresql://";
+        # SQLAlchemy needs the psycopg (v3) driver name.
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v[len(prefix):]
+        return v
 
     @property
     def cors_list(self) -> list[str]:

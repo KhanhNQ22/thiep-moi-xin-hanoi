@@ -112,6 +112,10 @@ cd backend && python -m pytest        # 7 integration tests
 cd frontend && npm run typecheck && npm run build
 ```
 
+## Deploy miễn phí (Neon + Render + Vercel)
+
+Xem hướng dẫn từng bước: [DEPLOY.md](DEPLOY.md). Cấu hình backend nằm ở [render.yaml](render.yaml).
+
 ## Deploy AWS (EC2 + RDS + S3) và tên miền
 
 1. **RDS:** tạo PostgreSQL 16, security group chỉ cho phép EC2. `DATABASE_URL=postgresql+psycopg://user:pass@<rds-endpoint>:5432/thiep`.
